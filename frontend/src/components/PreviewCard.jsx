@@ -6,6 +6,14 @@ const PreviewCard = ({ data }) => {
 
   const { vendor, date, items, total, tax, subtotal, summary } = data;
 
+  // Safe number formatting helper
+  const formatCurrency = (value) => {
+    if (value === null || value === undefined || isNaN(value)) {
+      return "N/A";
+    }
+    return `$${parseFloat(value).toFixed(2)}`;
+  };
+
   return (
     <div className="card max-w-4xl mx-auto">
       <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
@@ -41,7 +49,7 @@ const PreviewCard = ({ data }) => {
             <div>
               <p className="text-sm text-gray-500">Total Amount</p>
               <p className="font-medium text-lg text-green-600">
-                {total ? `$${total.toFixed(2)}` : "Not specified"}
+                {formatCurrency(total)}
               </p>
             </div>
           </div>
@@ -53,28 +61,22 @@ const PreviewCard = ({ data }) => {
             Financial Breakdown
           </h3>
 
-          {subtotal && (
-            <div className="flex justify-between">
-              <span className="text-gray-600">Subtotal:</span>
-              <span className="font-medium">${subtotal.toFixed(2)}</span>
-            </div>
-          )}
+          <div className="flex justify-between">
+            <span className="text-gray-600">Subtotal:</span>
+            <span className="font-medium">{formatCurrency(subtotal)}</span>
+          </div>
 
-          {tax && (
-            <div className="flex justify-between">
-              <span className="text-gray-600">Tax:</span>
-              <span className="font-medium">${tax.toFixed(2)}</span>
-            </div>
-          )}
+          <div className="flex justify-between">
+            <span className="text-gray-600">Tax:</span>
+            <span className="font-medium">{formatCurrency(tax)}</span>
+          </div>
 
-          {total && (
-            <div className="flex justify-between border-t pt-2">
-              <span className="text-gray-900 font-semibold">Total:</span>
-              <span className="text-green-600 font-bold">
-                ${total.toFixed(2)}
-              </span>
-            </div>
-          )}
+          <div className="flex justify-between border-t pt-2">
+            <span className="text-gray-900 font-semibold">Total:</span>
+            <span className="text-green-600 font-bold">
+              {formatCurrency(total)}
+            </span>
+          </div>
         </div>
       </div>
 
@@ -88,8 +90,12 @@ const PreviewCard = ({ data }) => {
                 key={index}
                 className="flex justify-between py-2 border-b border-gray-100"
               >
-                <span className="text-gray-700">{item.name}</span>
-                <span className="font-medium">${item.price?.toFixed(2)}</span>
+                <span className="text-gray-700">
+                  {item.name || "Unnamed Item"}
+                </span>
+                <span className="font-medium">
+                  {formatCurrency(item.price)}
+                </span>
               </div>
             ))}
           </div>

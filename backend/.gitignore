@@ -1,4 +1,4 @@
-node_modules/
+git remote add origin https://github.com/Leslie-23/smartScan.gitnode_modules/
 uploads/*
 !.gitkeep
 .env
